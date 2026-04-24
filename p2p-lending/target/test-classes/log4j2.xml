@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Tag utama konfigurasi Log4j -->
+<!-- status="WARN" = Log4j hanya menampilkan pesan internal level WARN ke atas -->
+<Configuration status="WARN">
+
+    <!-- Appender = tempat tujuan catatan log mau dikirim -->
+    <!-- Bisa ke terminal, file, database, dll -->
+    <Appenders>
+
+        <!-- Console = kirim log ke terminal -->
+        <!-- name="Console" = nama appender ini -->
+        <!-- target="SYSTEM_OUT" = tampilkan di terminal output -->
+        <Console name="Console" target="SYSTEM_OUT">
+
+            <!-- Format tampilan log nya -->
+            <!-- %d{HH:mm:ss} = tampilkan jam:menit:detik -->
+            <!-- [%t] = nama thread yang jalan -->
+            <!-- %-5level = level log (INFO, WARN, ERROR) -->
+            <!-- %logger{36} = nama class yang nulis log -->
+            <!-- %msg = isi pesan log nya -->
+            <!-- %n = ganti baris baru -->
+            <PatternLayout pattern="%d{HH:mm:ss} [%t] %-5level %logger{36} - %msg%n"/>
+
+        </Console>
+    </Appenders>
+
+    <!-- Loggers = atur level log mana yang ditampilkan -->
+    <Loggers>
+
+        <!-- Root = pengaturan default untuk semua class -->
+        <!-- level="info" = tampilkan semua log level INFO ke atas -->
+        <Root level="info">
+
+            <!-- Hubungkan logger ke appender Console yang sudah dibuat tadi -->
+            <AppenderRef ref="Console"/>
+
+        </Root>
+    </Loggers>
+</Configuration>
